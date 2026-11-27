@@ -1,4 +1,23 @@
 /* Fabrika das Gostosuras — interações */
+/* ===== Google Analytics 4 =====
+   ID de medição do GA4 (ex.: "G-ABC123XYZ"). Vazio = desativado. */
+const GA_ID = '';
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+if (GA_ID) {
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+  gtag('js', new Date()); gtag('config', GA_ID);
+}
+function track(name, params){ try { if (GA_ID) gtag('event', name, params || {}); } catch(e){} }
+// cliques no WhatsApp viram conversão (generate_lead)
+document.addEventListener('click', e => {
+  const a = e.target.closest('.wa-link');
+  if (a) track('generate_lead', { method: 'whatsapp', intent: a.dataset.intent || 'pedido', location: (a.closest('section')||{}).id || 'topo' });
+  if (e.target.closest('a[href*="instagram.com"]')) track('click_instagram');
+});
+
 const WA = '5511994537771';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
