@@ -1,7 +1,7 @@
 /* Fabrika das Gostosuras — interações */
 /* ===== Google Analytics 4 =====
    ID de medição do GA4 (ex.: "G-ABC123XYZ"). Vazio = desativado. */
-const GA_ID = '';
+const GA_ID = 'G-BV7DDENNVC';
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 if (GA_ID) {
